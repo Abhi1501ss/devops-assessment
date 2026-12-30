@@ -13,7 +13,7 @@ pipeline {
     }
 
     environment {
-        APP_DIR = 'task-3-jenkins/app'
+        APP_DIR = 'task-3-jenkins/invalid-app'
         PACKAGE_NAME = 'devops-app.tar.gz'
     }
 
