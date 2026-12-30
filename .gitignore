@@ -1,0 +1,30 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.xml
+secrets/
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
+
+# Generated files
+build/
+dist/
+__pycache__/
+*.pyc
+
+# Log files
+*.log
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

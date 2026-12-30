@@ -1,0 +1,39 @@
+========================================
+       LOG CLEANUP REPORT
+========================================
+Date: Wed Dec 30 17:50:33 UTC 2026
+Target: /home/abhishek/devops-lab/logs
+
+===== DISK USAGE BEFORE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.6G  954G   1% /
+112M	/home/abhishek/devops-lab/logs
+
+===== TOP 5 LARGEST FILES =====
+60M	/home/abhishek/devops-lab/logs/large.log
+20M	/home/abhishek/devops-lab/logs/old_application.log
+15M	/home/abhishek/devops-lab/logs/old_error.log
+10M	/home/abhishek/devops-lab/logs/error.log
+5.0M	/home/abhishek/devops-lab/logs/access.log
+
+===== LOG FILES LARGER THAN 50 MiB =====
+/home/abhishek/devops-lab/logs/large.log
+
+===== LOG FILES OLDER THAN 7 DAYS =====
+/home/abhishek/devops-lab/logs/old_application.log
+/home/abhishek/devops-lab/logs/old_error.log
+
+===== BACKUP AND COMPRESSION =====
+
+===== DISK USAGE AFTER =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.6G  954G   1% /
+112M	/home/abhishek/devops-lab/logs
+
+===== FINAL SUMMARY =====
+Files processed: 0
+Failed operations: 0
+Backup directory: /home/abhishek/devops-lab/backups/20261230_175033_14614
+Report: /home/abhishek/devops-assessment/evidence/linux/cleanup_20261230_175033_14614.txt
+========================================
+Cleanup completed successfully.

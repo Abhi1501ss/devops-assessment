@@ -1,0 +1,57 @@
+========================================
+       LOG CLEANUP REPORT
+========================================
+Date: Wed Dec 30 17:47:43 UTC 2026
+Target: /home/abhishek/devops-lab/logs
+
+===== DISK USAGE BEFORE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.6G  954G   1% /
+242M	/home/abhishek/devops-lab/logs
+
+===== TOP 5 LARGEST FILES =====
+75M	/home/abhishek/devops-lab/logs/old_large.log
+60M	/home/abhishek/devops-lab/logs/large.log
+55M	/home/abhishek/devops-lab/logs/old server.log
+20M	/home/abhishek/devops-lab/logs/old_application.log
+15M	/home/abhishek/devops-lab/logs/old_error.log
+
+===== LOG FILES LARGER THAN 50 MiB =====
+/home/abhishek/devops-lab/logs/old_large.log
+/home/abhishek/devops-lab/logs/old server.log
+/home/abhishek/devops-lab/logs/large.log
+
+===== LOG FILES OLDER THAN 7 DAYS =====
+/home/abhishek/devops-lab/logs/old_application.log
+/home/abhishek/devops-lab/logs/old_error.log
+/home/abhishek/devops-lab/logs/old_large.log
+/home/abhishek/devops-lab/logs/old server.log
+
+===== BACKUP AND COMPRESSION =====
+
+File: old_large.log
+Original size: 78643200 bytes
+Backup: VERIFIED
+Compression: VERIFIED
+Compressed size: 76366 bytes
+Action: Original removed after verification.
+
+File: old server.log
+Original size: 57671680 bytes
+Backup: VERIFIED
+Compression: VERIFIED
+Compressed size: 56008 bytes
+Action: Original removed after verification.
+
+===== DISK USAGE AFTER =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.6G  954G   1% /
+112M	/home/abhishek/devops-lab/logs
+
+===== FINAL SUMMARY =====
+Files processed: 2
+Failed operations: 0
+Backup directory: /home/abhishek/devops-lab/backups/20261230_174743_13910
+Report: /home/abhishek/devops-assessment/evidence/linux/cleanup_20261230_174743_13910.txt
+========================================
+Cleanup completed successfully.

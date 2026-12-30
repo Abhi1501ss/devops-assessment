@@ -1,0 +1,113 @@
+pipeline {
+    agent any
+
+    options {
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+        timestamps()
+        timeout(time: 10, unit: 'MINUTES')
+    }
+
+    triggers {
+        pollSCM('H/5 * * * *')
+    }
+
+    environment {
+        APP_DIR = 'task-3-jenkins/app'
+        PACKAGE_NAME = 'devops-app.tar.gz'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Checking out source code from Git...'
+
+                checkout scm
+
+                sh 'git log -1 --oneline'
+            }
+        }
+
+        stage('Validate') {
+            steps {
+                echo 'Validating application files...'
+
+                sh '''
+                    if [ ! -f "$APP_DIR/index.html" ]; then
+                        echo "ERROR: index.html does not exist."
+                        exit 1
+                    fi
+
+                    if [ ! -s "$APP_DIR/index.html" ]; then
+                        echo "ERROR: index.html is empty."
+                        exit 1
+                    fi
+
+                    echo "Application validation successful."
+                '''
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building application package...'
+
+                sh '''
+                    mkdir -p build
+
+                    tar -czf "build/$PACKAGE_NAME" -C "$APP_DIR" .
+
+                    test -s "build/$PACKAGE_NAME"
+
+                    tar -tzf "build/$PACKAGE_NAME"
+
+                    ls -lh "build/$PACKAGE_NAME"
+
+                    echo "Application build successful."
+                '''
+
+                archiveArtifacts artifacts: 'build/*.tar.gz',
+                                 fingerprint: true
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application to local test directory...'
+
+                sh '''
+                    DEPLOY_DIR="$HOME/devops-lab/deploy"
+
+                    mkdir -p "$DEPLOY_DIR"
+
+                    cp "build/$PACKAGE_NAME" "$DEPLOY_DIR/"
+
+                    tar -xzf "$DEPLOY_DIR/$PACKAGE_NAME" -C "$DEPLOY_DIR"
+
+                    test -s "$DEPLOY_DIR/index.html"
+
+                    cmp "$APP_DIR/index.html" "$DEPLOY_DIR/index.html"
+
+                    ls -lh "$DEPLOY_DIR"
+
+                    echo "Deployment successful."
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'SUCCESS: All pipeline stages completed successfully.'
+        }
+
+        failure {
+            echo 'FAILURE: Pipeline failed. Check the console output.'
+        }
+
+        always {
+            echo 'Pipeline execution finished.'
+        }
+    }
+}
