@@ -127,6 +127,13 @@ Assessment evidence and screenshots are available in the evidence directory.
 
 [View Assessment Evidence](evidence/)
 
+## AI Assistance Disclosure
+
+ChatGPT was used for guidance, code generation,
+troubleshooting, debugging, and documentation.
+The commands were executed and the results were
+verified by me in my local test environment.
+
 ## Conclusion
 
 This assessment demonstrates practical implementation of Linux automation, Docker containerization, Git version control, Jenkins CI/CD pipelines, application deployment, and troubleshooting.
